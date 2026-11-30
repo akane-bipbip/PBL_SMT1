@@ -1,194 +1,111 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Tugas Mahasiswa - Scholar Planner</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tugas Mahasiswa - Scholar Planner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="main-content">
-        <h1 class="page-title">Daftar Tugas Mahasiswa</h1>
+  <aside class="sidebar">
+    <div class="brand"><span>🎓</span>Scholar Planner</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+    <a href="tugas.html">Tugas Mahasiswa</a>
+    <a href="jadwal.html">Jadwal Belajar</a>
+    <a href="rekap.html">Rekap</a>
+    <a href="login/login.html">Login</a>
+  </aside>
 
-        <div class="page-layout">
-            <div class="card-panel">
-                <h3>Filter & Daftar Tugas</h3><br>
-                <div style="display:flex; gap:10px; margin-bottom: 20px;">
-                    <select id="filter-status" class="form-control" onchange="renderTugas()">
-                        <option value="">Semua Status</option>
-                        <option value="Belum Mulai">Belum Mulai</option>
-                        <option value="Dikerjakan">Dikerjakan</option>
-                        <option value="Selesai">Selesai</option>
-                    </select>
-                    <select id="filter-prioritas" class="form-control" onchange="renderTugas()">
-                        <option value="">Semua Prioritas</option>
-                        <option value="Tinggi">Tinggi</option>
-                        <option value="Sedang">Sedang</option>
-                        <option value="Rendah">Rendah</option>
-                    </select>
-                </div>
+  <main class="content">
+    <h1>Daftar Tugas Mahasiswa</h1>
 
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Mata Kuliah</th>
-                            <th>Diberikan</th>
-                            <th>Deadline</th>
-                            <th>Prioritas</th>
-                            <th>Status</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tb-tugas"></tbody>
-                </table>
+    <div class="split">
+      <div class="stack">
+        <section class="card">
+          <div class="toolbar">
+            <input type="search" id="cari" placeholder="Cari Judul, Mata Kuliah, atau Catatan">
+            <button class="btn" id="btnTambah" type="button">+ Tambah Tugas</button>
+          </div>
+          <div class="filters">
+            <div>
+              <label for="fStatus">Filter Status</label>
+              <select id="fStatus">
+                <option value="">Semua Status</option>
+                <option>Belum Mulai</option>
+                <option>Dikerjakan</option>
+                <option>Selesai</option>
+              </select>
             </div>
-
-            <div class="card-panel">
-                <h3 id="form-title-tugas">Tambah Tugas</h3><br>
-                <form id="form-tugas">
-                    <input type="hidden" id="edit-id-tugas" value="">
-                    <div class="form-group">
-                        <label>Mata Kuliah</label>
-                        <select id="tugas-matkul" class="form-control" required></select>
-                    </div>
-                    <div class="form-group">
-                        <label>Tanggal Diberikan</label>
-                        <input type="date" id="tgl-diberikan" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Deadline</label>
-                        <input type="date" id="deadline" class="form-control" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Prioritas</label>
-                        <select id="prioritas" class="form-control">
-                            <option value="Tinggi">Tinggi</option>
-                            <option value="Sedang" selected>Sedang</option>
-                            <option value="Rendah">Rendah</option>
-                        </select>
-                    </div>
-                    <div class="form-group">
-                        <label>Status</label>
-                        <select id="status" class="form-control">
-                            <option value="Belum Mulai">Belum Mulai</option>
-                            <option value="Dikerjakan">Dikerjakan</option>
-                            <option value="Selesai">Selesai</option>
-                        </select>
-                    </div>
-                    <div class="btn-group">
-                        <button type="button" id="btn-cancel-tugas" class="btn btn-secondary" style="display:none;" onclick="resetFormTugas()">Batal</button>
-                        <button type="submit" class="btn btn-primary" id="btn-submit-tugas">Simpan</button>
-                    </div>
-                </form>
+            <div>
+              <label for="fPrioritas">Filter Prioritas</label>
+              <select id="fPrioritas">
+                <option value="">Semua Prioritas</option>
+                <option>Tinggi</option>
+                <option>Sedang</option>
+                <option>Rendah</option>
+              </select>
             </div>
-        </div>
-    </main>
+            <div>
+              <label for="fMK">Filter Mata Kuliah</label>
+              <select id="fMK"><option value="">Semua Mata Kuliah</option></select>
+            </div>
+          </div>
+        </section>
 
-    <script src="storage.js"></script>
-    <script src="utils.js"></script>
-    <script src="layout.js"></script>
-    <script>
-        function renderMatkulOptions() {
-            const matkulList = Storage.getMataKuliah();
-            const select = document.getElementById('tugas-matkul');
-            select.innerHTML = matkulList.map(m => `<option value="${m.nama}">${m.nama}</option>`).join('');
-        }
+        <section class="card table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Judul Tugas</th><th>Mata Kuliah</th><th>Tgl Diberikan</th>
+                <th>Deadline</th><th>Prioritas</th><th>Status</th><th>Aksi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelTugas"></tbody>
+          </table>
+        </section>
+      </div>
 
-        function renderTugas() {
-            let list = Storage.getTugas();
-            const filterStatus = document.getElementById('filter-status').value;
-            const filterPrioritas = document.getElementById('filter-prioritas').value;
+      <aside class="card form-panel">
+        <h2 id="formTitle">Tambah Tugas</h2>
+        <form id="formTugas" novalidate>
+          <input type="hidden" id="tId">
 
-            if (filterStatus) {
-                list = list.filter(t => t.status === filterStatus);
-            }
-            if (filterPrioritas) {
-                list = list.filter(t => t.prioritas === filterPrioritas);
-            }
+          <label for="tJudul">Judul Tugas</label>
+          <input type="text" id="tJudul" placeholder="Contoh: Tugas P3" maxlength="60">
 
-            const tbody = document.getElementById('tb-tugas');
-            if (list.length === 0) {
-                tbody.innerHTML = `<tr><td colspan="6" style="text-align:center;">Tidak ada data tugas.</td></tr>`;
-                return;
-            }
+          <label for="tMK">Mata Kuliah</label>
+          <select id="tMK"></select>
 
-            tbody.innerHTML = list.map((item) => `
-                <tr>
-                    <td>${item.mataKuliah}</td>
-                    <td>${Utils.formatDateReadable(item.tglDiberikan)}</td>
-                    <td>${Utils.formatDateReadable(item.deadline)}</td>
-                    <td>${item.prioritas}</td>
-                    <td>${item.status}</td>
-                    <td>
-                        <span class="action-link" onclick="editTugas(${item.id})">Edit</span> | 
-                        <span class="action-link delete" onclick="deleteTugas(${item.id})">Hapus</span>
-                    </td>
-                </tr>
-            `).join('');
-        }
+          <label for="tMulai">Tanggal Diberikan</label>
+          <input type="date" id="tMulai">
 
-        function editTugas(id) {
-            const list = Storage.getTugas();
-            const item = list.find(t => t.id === id);
-            if (!item) return;
+          <label for="tDeadline">Deadline</label>
+          <input type="date" id="tDeadline">
 
-            document.getElementById('edit-id-tugas').value = item.id;
-            document.getElementById('tugas-matkul').value = item.mataKuliah;
-            document.getElementById('tgl-diberikan').value = item.tglDiberikan;
-            document.getElementById('deadline').value = item.deadline;
-            document.getElementById('prioritas').value = item.prioritas;
-            document.getElementById('status').value = item.status;
+          <label for="tPrioritas">Prioritas</label>
+          <select id="tPrioritas">
+            <option>Tinggi</option><option selected>Sedang</option><option>Rendah</option>
+          </select>
 
-            document.getElementById('form-title-tugas').innerText = 'Edit Tugas';
-            document.getElementById('btn-submit-tugas').innerText = 'Update';
-            document.getElementById('btn-cancel-tugas').style.display = 'inline-block';
-        }
+          <label for="tStatus">Status</label>
+          <select id="tStatus">
+            <option selected>Belum Mulai</option><option>Dikerjakan</option><option>Selesai</option>
+          </select>
 
-        function resetFormTugas() {
-            document.getElementById('form-tugas').reset();
-            document.getElementById('edit-id-tugas').value = '';
-            document.getElementById('form-title-tugas').innerText = 'Tambah Tugas';
-            document.getElementById('btn-submit-tugas').innerText = 'Simpan';
-            document.getElementById('btn-cancel-tugas').style.display = 'none';
-        }
+          <label for="tCatatan">Catatan</label>
+          <textarea id="tCatatan" rows="3" placeholder="Tambahkan instruksi" maxlength="120"></textarea>
 
-        function deleteTugas(id) {
-            if (confirm('Yakin ingin menghapus tugas ini?')) {
-                let list = Storage.getTugas();
-                list = list.filter(t => t.id !== id);
-                Storage.setTugas(list);
-                renderTugas();
-                resetFormTugas();
-            }
-        }
+          <div class="form-actions">
+            <button type="button" class="btn-text" id="btnBatal">Batal</button>
+            <button type="submit" class="btn">Simpan</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
 
-        document.getElementById('form-tugas').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const list = Storage.getTugas();
-            const editId = document.getElementById('edit-id-tugas').value;
-
-            const tugasData = {
-                id: editId ? Number(editId) : Date.now(),
-                mataKuliah: document.getElementById('tugas-matkul').value,
-                tglDiberikan: document.getElementById('tgl-diberikan').value,
-                deadline: document.getElementById('deadline').value,
-                prioritas: document.getElementById('prioritas').value,
-                status: document.getElementById('status').value
-            };
-
-            if (!editId) {
-                list.push(tugasData);
-            } else {
-                const index = list.findIndex(t => t.id === Number(editId));
-                if (index !== -1) list[index] = tugasData;
-            }
-
-            Storage.setTugas(list);
-            renderTugas();
-            resetFormTugas();
-        });
-
-        renderMatkulOptions();
-        renderTugas();
-    </script>
+  <script src="common.js"></script>
+  <script src="tugas.js"></script>
 </body>
 </html>
