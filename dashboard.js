@@ -1,52 +1,49 @@
-document.addEventListener('DOMContentLoaded', () => {
-    const tugasList = Storage.getTugas();
-    const jadwalList = Storage.getJadwal();
+function labelSisa(deadline) {
+  const sisa = daysLeft(deadline);
+  if (sisa < 0) return `<span class="chip late">Terlambat ${Math.abs(sisa)} hari</span>`;
+  if (sisa === 0) return `<span class="chip late">Hari ini</span>`;
+  return `<span class="chip">${sisa} hari lagi</span>`;
+}
 
-    const tugasBelumSelesai = tugasList.filter(t => t.status !== 'Selesai').length;
-    
-    const mendekatiDeadline = tugasList.filter(t => {
-        const diff = Utils.getDaysDifference(t.deadline);
-        return t.status !== 'Selesai' && diff >= 0 && diff <= 3;
-    }).length;
+async function muatDashboard() {
+  try {
+    await muatCacheMK();
 
-    const hariIni = Utils.getTodayName();
-    const jadwalHariIni = jadwalList.filter(j => j.hari === hariIni).length;
+    const [resTugas, resJadwal] = await Promise.all([
+      API.tugas.getAll(),
+      API.jadwal.getAll()
+    ]);
 
-    document.getElementById('stat-belum-selesai').innerText = tugasBelumSelesai;
-    document.getElementById('stat-mendekati-deadline').innerText = mendekatiDeadline;
-    document.getElementById('stat-jadwal-hari-ini').innerText = jadwalHariIni;
+    const tugas = resTugas.data || [];
+    const jadwal = resJadwal.data || [];
 
-    const nearDeadlineContainer = document.getElementById('list-dekat-deadline');
-    const filteredTasks = tugasList
-        .filter(t => t.status !== 'Selesai')
-        .sort((a, b) => new Date(a.deadline) - new Date(b.deadline))
-        .slice(0, 3);
+    const belumSelesai = tugas.filter((t) => t.status !== "Selesai");
+    const dekatDeadline = belumSelesai
+      .filter((t) => daysLeft(t.deadline) <= 3)
+      .sort((a, b) => a.deadline.localeCompare(b.deadline));
+    const jadwalHariIni = jadwal
+      .filter((j) => j.tanggal === todayISO())
+      .sort((a, b) => a.waktu.localeCompare(b.waktu));
 
-    if (filteredTasks.length === 0) {
-        nearDeadlineContainer.innerHTML = `<div class="list-item"><span>Tidak ada tugas mendekati deadline.</span></div>`;
-    } else {
-        nearDeadlineContainer.innerHTML = filteredTasks.map(t => {
-            const daysLeft = Utils.getDaysDifference(t.deadline);
-            return `
-                <div class="list-item">
-                    <span>Tugas ${t.mataKuliah}</span>
-                    <span class="badge">${daysLeft >= 0 ? daysLeft + ' hari lagi' : 'Terlambat'}</span>
-                </div>
-            `;
-        }).join('');
-    }
+    document.getElementById("statBelum").textContent = belumSelesai.length;
+    document.getElementById("statDekat").textContent = dekatDeadline.length;
+    document.getElementById("statJadwal").textContent = jadwalHariIni.length;
 
-    const todayScheduleContainer = document.getElementById('list-jadwal-hari-ini');
-    const todaySchedules = jadwalList.filter(j => j.hari === hariIni);
+    document.getElementById("listDeadline").innerHTML = dekatDeadline.length
+      ? dekatDeadline
+          .map((t) => `<li class="between"><span>${esc(t.judul)} - ${esc(namaMK(t.mk))}</span>${labelSisa(t.deadline)}</li>`)
+          .join("")
+      : `<li class="empty">Tidak ada tugas yang mendekati deadline</li>`;
 
-    if (todaySchedules.length === 0) {
-        todayScheduleContainer.innerHTML = `<div class="list-item"><span>Tidak ada jadwal kuliah hari ini.</span></div>`;
-    } else {
-        todayScheduleContainer.innerHTML = todaySchedules.map(j => `
-            <div class="list-item">
-                <span class="badge" style="background:#e2e8f0;">${j.waktu}</span>
-                <span>${j.mataKuliah} (${j.dosen})</span>
-            </div>
-        `).join('');
-    }
-});
+    document.getElementById("listJadwal").innerHTML = jadwalHariIni.length
+      ? jadwalHariIni
+          .map((j) => `<li><span class="chip">${esc(j.waktu)}</span><span>${esc(namaMK(j.mk))} - ${esc(j.topik)}</span></li>`)
+          .join("")
+      : `<li class="empty">Tidak ada jadwal hari ini</li>`;
+  } catch (err) {
+    document.getElementById("listDeadline").innerHTML = `<li class="empty">Gagal memuat data dari database. Pastikan XAMPP (Apache & MySQL) aktif.</li>`;
+    document.getElementById("listJadwal").innerHTML = `<li class="empty">Gagal memuat jadwal dari database.</li>`;
+  }
+}
+
+muatDashboard();
