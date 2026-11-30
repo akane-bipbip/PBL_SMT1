@@ -1,51 +1,49 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Dashboard - Scholar Planner</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Dashboard - Scholar Planner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="main-content">
-        <h1 class="page-title">Dashboard Mahasiswa</h1>
+  <aside class="sidebar">
+    <div class="brand"><span>🎓</span>Scholar Planner</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+    <a href="tugas.html">Tugas Mahasiswa</a>
+    <a href="jadwal.html">Jadwal Belajar</a>
+    <a href="rekap.html">Rekap</a>
+    <a href="login/login.html">Login</a>
+  </aside>
 
-        <div class="stats-container">
-            <div class="stat-card">
-                <div class="stat-title">Tugas Belum Selesai</div>
-                <div class="stat-value" id="stat-belum-selesai">0</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-title">Mendekati Deadline</div>
-                <div class="stat-value" id="stat-mendekati-deadline">0</div>
-            </div>
-            <div class="stat-card">
-                <div class="stat-title">Jadwal Hari Ini</div>
-                <div class="stat-value" id="stat-jadwal-hari-ini">0</div>
-            </div>
-        </div>
+  <main class="content">
+    <h1>Dashboard Mahasiswa</h1>
 
-        <div class="dashboard-grid">
-            <div class="card-panel">
-                <div class="card-header">
-                    <h3>Tugas Dekat Deadline</h3>
-                    <a href="tugas.html">Lihat Semua &rarr;</a>
-                </div>
-                <div id="list-dekat-deadline"></div>
-            </div>
+    <section class="stats stats-3">
+      <div class="card stat"><span>Tugas Belum Selesai</span><strong id="statBelum">0</strong></div>
+      <div class="card stat"><span>Mendekati Deadline</span><strong id="statDekat">0</strong></div>
+      <div class="card stat"><span>Jadwal Hari Ini</span><strong id="statJadwal">0</strong></div>
+    </section>
 
-            <div class="card-panel">
-                <div class="card-header">
-                    <h3>Jadwal Kuliah Hari Ini</h3>
-                    <a href="jadwal.html">Atur Jadwal &rarr;</a>
-                </div>
-                <div id="list-jadwal-hari-ini"></div>
-            </div>
-        </div>
-    </main>
+    <section class="card">
+      <div class="card-head">
+        <h2>Tugas Dekat Deadline</h2>
+        <a href="tugas.html" class="link-more">Lihat Semua &rarr;</a>
+      </div>
+      <ul class="list" id="listDeadline"></ul>
+    </section>
 
-    <script src="storage.js"></script>
-    <script src="utils.js"></script>
-    <script src="layout.js"></script>
-    <script src="dashboard.js"></script>
+    <section class="card">
+      <div class="card-head">
+        <h2>Jadwal Tugas Hari Ini</h2>
+        <a href="jadwal.html" class="link-more">Atur Jadwal &rarr;</a>
+      </div>
+      <ul class="list" id="listJadwal"></ul>
+    </section>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="dashboard.js"></script>
 </body>
 </html>
