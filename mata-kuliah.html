@@ -1,127 +1,67 @@
 <!DOCTYPE html>
 <html lang="id">
 <head>
-    <meta charset="UTF-8">
-    <title>Mata Kuliah - Scholar Planner</title>
-    <link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mata Kuliah - Scholar Planner</title>
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="main-content">
-        <h1 class="page-title">Data Mata Kuliah</h1>
+  <aside class="sidebar">
+    <div class="brand"><span>🎓</span>Scholar Planner</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+    <a href="tugas.html">Tugas Mahasiswa</a>
+    <a href="jadwal.html">Jadwal Belajar</a>
+    <a href="rekap.html">Rekap</a>
+    <a href="login/login.html">Login</a>
+  </aside>
 
-        <div class="page-layout">
-            <div class="card-panel">
-                <h3>Daftar Mata Kuliah</h3><br>
-                <table>
-                    <thead>
-                        <tr>
-                            <th>Kode</th>
-                            <th>Nama Mata Kuliah</th>
-                            <th>SKS</th>
-                            <th>Aksi</th>
-                        </tr>
-                    </thead>
-                    <tbody id="tb-matkul"></tbody>
-                </table>
-            </div>
+  <main class="content">
+    <div class="page-head">
+      <h1>Data Mata Kuliah</h1>
+      <button class="btn" id="btnTambah" type="button">+ Tambah Mata Kuliah</button>
+    </div>
 
-            <div class="card-panel">
-                <h3 id="form-title-matkul">Tambah Mata Kuliah</h3><br>
-                <form id="form-matkul">
-                    <input type="hidden" id="edit-index-matkul" value="">
-                    <div class="form-group">
-                        <label>Kode Mata Kuliah</label>
-                        <input type="text" id="kode" class="form-control" placeholder="Contoh: IF104" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Nama Mata Kuliah</label>
-                        <input type="text" id="nama" class="form-control" placeholder="Contoh: Pemrograman Web" required>
-                    </div>
-                    <div class="form-group">
-                        <label>Jumlah SKS</label>
-                        <input type="number" id="sks" class="form-control" min="1" max="6" value="3" required>
-                    </div>
-                    <div class="btn-group">
-                        <button type="button" id="btn-cancel-matkul" class="btn btn-secondary" style="display:none;" onclick="resetFormMatkul()">Batal</button>
-                        <button type="submit" class="btn btn-primary" id="btn-submit-matkul">Simpan</button>
-                    </div>
-                </form>
-            </div>
+    <div class="split">
+      <section class="card">
+        <div class="card-head">
+          <h2>Daftar Mata Kuliah</h2>
+          <small class="info" id="ringkasan"></small>
         </div>
-    </main>
+        <input type="search" id="cari" placeholder="Cari kode atau nama mata kuliah">
+        <table>
+          <thead>
+            <tr><th>Kode</th><th>Nama Mata Kuliah</th><th>SKS</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tabelMK"></tbody>
+        </table>
+      </section>
 
-    <script src="storage.js"></script>
-    <script src="layout.js"></script>
-    <script>
-        function renderMatkul() {
-            const list = Storage.getMataKuliah();
-            const tbody = document.getElementById('tb-matkul');
-            tbody.innerHTML = list.map((item, index) => `
-                <tr>
-                    <td>${item.kode}</td>
-                    <td>${item.nama}</td>
-                    <td>${item.sks} SKS</td>
-                    <td>
-                        <span class="action-link" onclick="editMatkul(${index})">Edit</span> | 
-                        <span class="action-link delete" onclick="deleteMatkul(${index})">Hapus</span>
-                    </td>
-                </tr>
-            `).join('');
-        }
+      <aside class="card form-panel">
+        <h2 id="formTitle">Tambah Mata Kuliah</h2>
+        <form id="formMK" novalidate>
+          <input type="hidden" id="mkId">
 
-        function editMatkul(index) {
-            const list = Storage.getMataKuliah();
-            const item = list[index];
-            document.getElementById('edit-index-matkul').value = index;
-            document.getElementById('kode').value = item.kode;
-            document.getElementById('nama').value = item.nama;
-            document.getElementById('sks').value = item.sks;
-            document.getElementById('form-title-matkul').innerText = 'Edit Mata Kuliah';
-            document.getElementById('btn-submit-matkul').innerText = 'Update';
-            document.getElementById('btn-cancel-matkul').style.display = 'inline-block';
-        }
+          <label for="mkKode">Kode Mata Kuliah</label>
+          <input type="text" id="mkKode" placeholder="Contoh: IF108" maxlength="10">
 
-        function resetFormMatkul() {
-            document.getElementById('form-matkul').reset();
-            document.getElementById('edit-index-matkul').value = '';
-            document.getElementById('form-title-matkul').innerText = 'Tambah Mata Kuliah';
-            document.getElementById('btn-submit-matkul').innerText = 'Simpan';
-            document.getElementById('btn-cancel-matkul').style.display = 'none';
-        }
+          <label for="mkNama">Nama Mata Kuliah</label>
+          <input type="text" id="mkNama" placeholder="Tulis nama mata kuliah" maxlength="60">
 
-        function deleteMatkul(index) {
-            if (confirm('Yakin ingin menghapus mata kuliah ini?')) {
-                const list = Storage.getMataKuliah();
-                list.splice(index, 1);
-                Storage.setMataKuliah(list);
-                renderMatkul();
-                resetFormMatkul();
-            }
-        }
+          <label for="mkSks">Jumlah SKS</label>
+          <input type="number" id="mkSks" min="1" max="6" value="3">
 
-        document.getElementById('form-matkul').addEventListener('submit', (e) => {
-            e.preventDefault();
-            const list = Storage.getMataKuliah();
-            const editIndex = document.getElementById('edit-index-matkul').value;
-            
-            const newItem = {
-                kode: document.getElementById('kode').value,
-                nama: document.getElementById('nama').value,
-                sks: parseInt(document.getElementById('sks').value)
-            };
+          <div class="form-actions">
+            <button type="button" class="btn-text" id="btnBatal">Batal</button>
+            <button type="submit" class="btn" id="btnSimpan">Simpan</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
 
-            if (editIndex === '') {
-                list.push(newItem);
-            } else {
-                list[editIndex] = newItem;
-            }
-
-            Storage.setMataKuliah(list);
-            renderMatkul();
-            resetFormMatkul();
-        });
-
-        renderMatkul();
-    </script>
+  <script src="common.js"></script>
+  <script src="mata-kuliah.js"></script>
 </body>
 </html>
