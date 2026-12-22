@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jadwal Belajar - Scholar Planner</title>
+  <link rel="stylesheet" href="style.css?v=5">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>🎓</span>Scholar Planner</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+    <a href="tugas.html">Tugas Mahasiswa</a>
+    <a href="jadwal.html">Jadwal Belajar</a>
+    <a href="rekap.html">Rekap</a>
+  </aside>
+
+  <main class="content">
+    <div class="page-head">
+      <h1>Jadwal Belajar</h1>
+      <button class="btn" id="btnTambah" type="button">+ Tambah Jadwal</button>
+    </div>
+
+    <div class="split">
+      <section class="card">
+        <div class="card-head">
+          <h2>Daftar Jadwal Belajar</h2>
+          <small class="info" id="ringkasanJadwal"></small>
+        </div>
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="cari" placeholder="Cari mata kuliah, kode, topik, tanggal, atau waktu..." autocomplete="off">
+            <button type="button" class="btn-clear" id="btnClearCari" title="Hapus pencarian" hidden>&times;</button>
+          </div>
+          <button type="button" class="btn" id="btnCari">Cari</button>
+        </div>
+        <div class="search-meta" id="infoCari" hidden></div>
+        <table>
+          <thead>
+            <tr><th>Mata Kuliah</th><th>Kode</th><th>Topik</th><th>Hari/Tanggal</th><th>Waktu</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tabelJadwal"></tbody>
+        </table>
+      </section>
+
+      <aside class="card form-panel">
+        <h2 id="formTitle">Tambah Jadwal</h2>
+        <form id="formJadwal" novalidate>
+          <input type="hidden" id="jId">
+
+          <label for="jMK">Mata Kuliah</label>
+          <input type="text" id="jMK" placeholder="Tulis Nama Mata Kuliah" maxlength="100">
+
+          <label for="jKode">Kode</label>
+          <input type="text" id="jKode" placeholder="Contoh: IF101" maxlength="20">
+
+          <label for="jTopik">Topik</label>
+          <input type="text" id="jTopik" placeholder="Tulis Topik Mata Kuliah" maxlength="60">
+
+          <label for="jTanggal">Hari/Tanggal</label>
+          <input type="date" id="jTanggal">
+
+          <label for="jWaktuMulai">Waktu</label>
+          <div class="time-range">
+            <input type="time" id="jWaktuMulai">
+            <span>-</span>
+            <input type="time" id="jWaktuSelesai">
+          </div>
+
+          <div class="form-actions">
+            <button type="button" class="btn-text" id="btnBatal">Batal</button>
+            <button type="submit" class="btn">Simpan</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="common.js?v=5"></script>
+  <script src="jadwal.js?v=5"></script>
+</body>
+</html>

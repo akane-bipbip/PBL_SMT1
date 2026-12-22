@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Mata Kuliah - Scholar Planner</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span>🎓</span>Scholar Planner</div>
+    <a href="dashboard.html">Dashboard</a>
+    <a href="mata-kuliah.html">Mata Kuliah</a>
+    <a href="tugas.html">Tugas Mahasiswa</a>
+    <a href="jadwal.html">Jadwal Belajar</a>
+    <a href="rekap.html">Rekap</a>
+  </aside>
+
+  <main class="content">
+    <div class="page-head">
+      <h1>Data Mata Kuliah</h1>
+      <button class="btn" id="btnTambah" type="button">+ Tambah Mata Kuliah</button>
+    </div>
+
+    <div class="split">
+      <section class="card">
+        <div class="card-head">
+          <h2>Daftar Mata Kuliah</h2>
+          <small class="info" id="ringkasan"></small>
+        </div>
+        <div class="search-bar">
+          <div class="search-input-wrap">
+            <span class="search-icon" aria-hidden="true">🔍</span>
+            <input type="search" id="cari" placeholder="Cari kode, nama mata kuliah, atau SKS..." autocomplete="off">
+            <button type="button" class="btn-clear" id="btnClearCari" title="Hapus pencarian" hidden>&times;</button>
+          </div>
+          <button type="button" class="btn" id="btnCari">Cari</button>
+        </div>
+        <div class="search-meta" id="infoCari" hidden></div>
+        <table>
+          <thead>
+            <tr><th>Kode</th><th>Nama Mata Kuliah</th><th>SKS</th><th>Aksi</th></tr>
+          </thead>
+          <tbody id="tabelMK"></tbody>
+        </table>
+      </section>
+
+      <aside class="card form-panel">
+        <h2 id="formTitle">Tambah Mata Kuliah</h2>
+        <form id="formMK" novalidate>
+          <input type="hidden" id="mkId">
+
+          <label for="mkKode">Kode Mata Kuliah</label>
+          <input type="text" id="mkKode" placeholder="Contoh: IF108" maxlength="10">
+
+          <label for="mkNama">Nama Mata Kuliah</label>
+          <input type="text" id="mkNama" placeholder="Tulis nama mata kuliah" maxlength="60">
+
+          <label for="mkSks">Jumlah SKS</label>
+          <input type="number" id="mkSks" min="1" max="6" value="3">
+
+          <div class="form-actions">
+            <button type="button" class="btn-text" id="btnBatal">Batal</button>
+            <button type="submit" class="btn" id="btnSimpan">Simpan</button>
+          </div>
+        </form>
+      </aside>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="mata-kuliah.js"></script>
+</body>
+</html>
